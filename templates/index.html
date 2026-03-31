@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lista de Presença</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+
+  <body>
+    <h1>Lista de Presença</h1>
+
+    <form action="/adicionar" method="post">
+      <input type="text" name="nome" placeholder="Digite o nome" required />
+      <button type="submit">Adicionar pessoa</button>
+    </form>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Presente</th>
+      </tr>
+
+      {% for pessoa in context %}
+      <tr>
+        <td>{{ pessoa.id }}</td>
+        <td>{{ pessoa.nome }}</td>
+
+        {% if pessoa.presente %}
+        <td class="presente">Sim</td>
+        {% else %}
+        <td class="ausente">Não</td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
